@@ -1,0 +1,134 @@
+---
+title: Getting Started with SYSLEA
+description: Quickly set up your SYSLEA account and create your first documentation space to begin organizing your projects.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome `{version >= 100}` or Firefox `{version >= 90}`
+- A valid email address for account verification
+- Stable internet connection
+
+</Callout>
+
+## Create and Set Up Your Account
+
+Follow these steps to register and log in to SYSLEA.
+
+<Steps>
+  <Step title="Visit SYSLEA Dashboard" icon="globe">
+    Navigate to the [SYSLEA dashboard](https://app.syslea.io) and click **Sign Up**.
+  </Step>
+  <Step title="Register Account" icon="user-plus">
+    Enter your email, create a strong password, and provide your full name. Accept the terms of service.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email from SYSLEA and click the confirmation link.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard, enter your credentials, and access your new account.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication immediately after login for enhanced security.
+</Callout>
+
+## Create Your First Documentation Workspace
+
+Workspaces organize your project documentation. Start by creating one.
+
+<Steps>
+  <Step title="Access Workspaces" icon="folder">
+    From the dashboard sidebar, select **Workspaces** > **New Workspace**.
+  </Step>
+  <Step title="Configure Workspace" icon="settings">
+    Enter a name like `My Project Docs`, add a description, and choose visibility (private or team-shared).
+  </Step>
+  <Step title="Save and Enter" icon="check-circle">
+    Click **Create**. You'll be redirected to your new workspace dashboard.
+  </Step>
+</Steps>
+
+## Upload Your Initial Documents
+
+Add content to your workspace using these methods.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    Open your workspace, drag files from your desktop directly into the upload zone.
+    
+    Supported formats: PDF, DOCX, MD, images (PNG, JPG).
+  </Tab>
+  <Tab title="File Picker" icon="folder-open">
+    Click **Upload** > **Browse Files**, select documents from your computer, and confirm.
+  </Tab>
+  <Tab title="Markdown Editor" icon="edit-3">
+    Create a new document with **New Doc** > **Markdown**.
+    
+````markdown
+# My First Document
+
+Welcome to SYSLEA!
+
+## Quick Notes
+
+- Organize projects easily
+- Collaborate in real-time
+- Export to PDF or HTML
+````
+  </Tab>
+</Tabs>
+
+## Basic Interface Tour
+
+Explore the SYSLEA interface key areas.
+
+<Expandable title="Sidebar Navigation" default-open="true">
+  The left sidebar provides quick access to workspaces, documents, search, and settings. Use the search bar to find content across your projects.
+</Expandable>
+
+<Expandable title="Editor Toolbar">
+  Top toolbar includes formatting tools, version history, and sharing options. Toggle between edit and preview modes.
+</Expandable>
+
+<Expandable title="Collaboration Panel">
+  Right panel shows real-time edits from team members and comments.
+</Expandable>
+
+```mermaid
+graph TD
+    A[Dashboard] --> B[Workspaces]
+    B --> C[Documents]
+    C --> D[Editor]
+    D --> E[Preview]
+    A --> F[Search]
+    F --> C
+```
+
+## Next Steps
+
+Dive deeper into SYSLEA features.
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Set up advanced auth methods like SSO and API keys.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/guides">
+    Learn collaboration, versioning, and exports.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize workspaces and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  You've successfully set up SYSLEA! Customize your workspace and invite team members to collaborate.
+</Callout>

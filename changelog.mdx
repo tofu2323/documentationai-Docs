@@ -1,0 +1,136 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to SYSLEA, ensuring you stay informed on new features and fixes.
+---
+
+## Recent Updates
+
+Stay current with SYSLEA's evolution. Review the latest releases below, ordered newest first. Each update includes new features, improvements, bug fixes, and migration notes.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered search for documentation pages, enabling natural language queries across your entire knowledge base.
+- Introduced collaborative editing with real-time cursors and version history for teams.
+
+## Improvements
+
+- Enhanced performance of page rendering by `>30%` with optimized MDX parsing.
+- Improved mobile responsiveness for all components, including nested tabs and steps.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks when using 4 backticks.
+- Resolved issue where special characters like `{API_KEY}` were not properly escaped in prose.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support via secure code blocks (no JSX components needed).
+- Added Update components for structured changelog entries with tags and dates.
+
+## Improvements
+
+- Streamlined component syntax rules to prevent common parsing errors like unescaped `<` and `>`.
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement, ensuring no H1 usage in body content.
+- Fixed attribute quoting issues, mandating double quotes for all string props.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["breaking", "improvement", "security"]}>
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` component; use triple-backtick `mermaid` code blocks exclusively.
+
+## Improvements
+
+- Enforced strict escaping for `{`, `}`, `<`, `>` in all prose text.
+- Added validation for JSX attributes, requiring PascalCase and proper closure.
+
+## Security Fixes
+
+- Sanitized all user-generated content to prevent XSS in code blocks and components.
+
+</Update>
+
+<Callout kind="info">
+  Updates deploy automatically to your SYSLEA documentation space. Check your dashboard at https://dashboard.syslea.io for deployment status.
+</Callout>
+
+## Upgrade Instructions
+
+Follow these steps to ensure your documentation stays compatible with the latest changes.
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+
+    Scan the changelog above for breaking changes, especially syntax updates.
+
+  </Step>
+  <Step title="Update Syntax" icon="edit-3">
+    
+    Replace any legacy patterns:
+
+    <CodeGroup tabs="Before,After">
+    ````markdown
+    <!-- Before (v1.0) -->
+    <Mermaid>
+    graph TD; A-->B;
+    </Mermaid>
+    ````
+    ````markdown
+    <!-- After (v1.1+) -->
+    ```mermaid
+    graph TD;
+        A[Start] --> B[End];
+    ```
+    ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Test Parsing" icon="check-circle">
+
+    Preview your pages in the SYSLEA editor to catch any remaining errors.
+
+  </Step>
+  <Step title="Deploy" icon="upload">
+
+    Publish changes to production via the dashboard.
+
+  </Step>
+</Steps>
+
+## Resources
+
+<Columns cols={2}>
+  <Card title="Migration Guide" icon="help-circle" href="/guides/migration">
+    Detailed steps for upgrading from v1.0 to v1.3.
+  </Card>
+  <Card title="Component Reference" icon="code" href="/components/overview">
+    Full syntax for all available MDX components.
+  </Card>
+</Columns>
+
+## Upcoming Features
+
+<Expandable title="v1.4.0 Preview (Coming November 2024)" default-open="false">
+
+- Native video embedding with `<Video>` component supporting YouTube and self-hosted files.
+- Advanced theming with custom brand colors like `#3B82F6`.
+- Auto-generated API references using `<Request>` and `<Response>` components.
+
+Watch the [SYSLEA blog](https://syslea.io/news) for release announcements.
+
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to updates via the dashboard notifications or RSS feed to never miss a release.
+</Callout>

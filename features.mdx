@@ -1,0 +1,120 @@
+---
+title: SYSLEA Features
+description: Explore the core features of SYSLEA that enable efficient documentation organization and team collaboration.
+---
+
+## Overview
+
+SYSLEA provides powerful tools to organize, collaborate on, and manage your project documentation. You can structure content hierarchically, enable real-time team editing, search across all documents, and customize workflows to fit your needs. These features help teams work faster and stay aligned.
+
+<Columns cols={2}>
+  <Card title="Structuring Tools" icon="layers" href="#document-structuring">
+    Organize docs into folders, tags, and categories.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Edit together with version history and comments.
+  </Card>
+  <Card title="Search" icon="search" href="#search">
+    Find content instantly across your space.
+  </Card>
+  <Card title="Customization" icon="settings" href="#customization">
+    Tailor interfaces and integrations.
+  </Card>
+</Columns>
+
+## Document Structuring and Categorization
+
+Create nested folders, apply tags, and use categories to keep your documentation intuitive. You start by setting up a root folder for your project, then add subfolders for guides, APIs, and FAQs.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your SYSLEA space and select **New Folder**. Name it based on your project phase, like `v1.0-release`.
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Open a document, click **Tags**, and add labels like `api`, `internal`, or `draft`.
+  </Step>
+  <Step title="Categorize" icon="list">
+    Use the sidebar to drag documents into categories for quick access.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions, such as `feature-[name]` for tags, to maintain order across large projects.
+</Callout>
+
+## Collaboration and Version Control
+
+Invite team members, enable live editing, and track changes with built-in version control. Every edit creates a snapshot you can revert to.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Go to **Settings > Team** and enter emails. Assign roles: `admin`, `editor`, or `viewer`.
+  </Tab>
+  <Tab title="Live Editing" icon="edit-3">
+    Open a doc and click **Share Live**. Multiple users see changes in real-time.
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    Right-click a doc and select **History** to compare versions or restore.
+  </Tab>
+</Tabs>
+
+```javascript
+// Example: Fetch document history via API
+const response = await fetch('https://api.example.com/docs/{docId}/history', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+const history = await response.json();
+console.log(history.versions); // Array of snapshots
+```
+
+## Search and Retrieval
+
+SYSLEA's search scans full-text content, tags, and metadata. Filter by date, author, or category for precise results.
+
+| Feature | Description | Example Query |
+|---------|-------------|---------------|
+| Full-Text | Searches body, titles, code | `authentication flow` |
+| Tags | Filters by labels | `tag:api` |
+| Advanced | Date range, author | `author:john since:2024-01-01` |
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Client-side search integration
+import { searchDocs } from '@syslea/client';
+const results = await searchDocs('SYSLEA features', { tags: ['guide'] });
+```
+```python
+# Server-side search
+import syslea
+results = syslea.search('SYSLEA features', tags=['guide'])
+print(results)
+```
+</CodeGroup>
+
+## Customization for Project-Specific Needs
+
+Adapt SYSLEA to your workflow with custom themes, sidebar menus, and API integrations. Define templates for consistent docs.
+
+<Expandable title="Advanced Customization" default-open="false">
+  Edit your space config:
+
+````json
+{
+  "theme": "dark",
+  "sidebar": {
+    "sections": ["guides", "api", "faq"]
+  },
+  "integrations": {
+    "webhook": "https://your-webhook-url.com/syslea"
+  }
+}
+````
+
+  Save and reload to apply changes.
+</Expandable>
+
+<Callout kind="info">
+  Test customizations in a sandbox space first to avoid disrupting your team.
+</Callout>
+
+Ready to implement? Check the [quickstart](/quickstart) for hands-on setup.
